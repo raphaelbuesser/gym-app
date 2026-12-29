@@ -1,5 +1,5 @@
 /* App-Hülle offline verfügbar halten. Anfragen an GitHub laufen nie über den Zwischenspeicher. */
-const V = 'gym-2878cad3f0', SHELL = ['./', 'gh.js', 'manifest.webmanifest', 'see-hoch.jpg', 'see-breit.jpg', 'icon-192.png', 'apple-touch-icon.png', 'manrope-300.woff2', 'manrope-400.woff2', 'manrope-500.woff2', 'manrope-600.woff2', 'manrope-700.woff2'];
+const V = 'gym-fdeb97436d', SHELL = ['./', 'gh.js', 'manifest.webmanifest', 'see-hoch.jpg', 'see-breit.jpg', 'icon-192.png', 'apple-touch-icon.png', 'manrope-300.woff2', 'manrope-400.woff2', 'manrope-500.woff2', 'manrope-600.woff2', 'manrope-700.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('gym-') && n !== V).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
